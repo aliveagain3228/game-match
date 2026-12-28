@@ -4,6 +4,8 @@ import "./globals.css";
 import { AuthProvider } from "@/components/AuthProvider";
 import AppBackground from "@/components/AppBackground";
 import Header from "@/components/Header";
+import GameMarquee from "@/components/GameMarquee";
+import MarqueeGate from "@/components/MarqueeGate";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -29,6 +31,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <body className="flex min-h-full flex-col bg-sky-950">
         <AuthProvider>
             <AppBackground />
+            <MarqueeGate>
+                <GameMarquee />
+            </MarqueeGate>
             <Header />
             <div className="relative z-10 flex flex-1 flex-col">{children}</div>
         </AuthProvider>

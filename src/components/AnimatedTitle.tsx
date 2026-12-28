@@ -7,7 +7,9 @@ interface AnimatedTitleProps {
     second: string
 }
 
-const LETTER_DELAY = 0.06
+const START_DELAY = 0.8
+const LETTER_DELAY = 0.07
+const REPEAT_DELAY = 5
 
 export default function AnimatedTitle({ first, second }: AnimatedTitleProps) {
     const shouldReduceMotion = useReducedMotion()
@@ -25,10 +27,15 @@ export default function AnimatedTitle({ first, second }: AnimatedTitleProps) {
                 <motion.span
                     key={index}
                     aria-hidden="true"
-                    initial={shouldReduceMotion ? false : { y: 0 }}
                     animate={shouldReduceMotion ? undefined : { y: [0, -28, 0, -8, 0] }}
                     whileHover={shouldReduceMotion ? undefined : { y: -14, transition: { duration: 0.15 } }}
-                    transition={{ duration: 0.7, delay: 0.5 + index * LETTER_DELAY, ease: "easeOut" }}
+                    transition={{
+                        duration: 0.7,
+                        ease: "easeOut",
+                        delay: START_DELAY + index * LETTER_DELAY,
+                        repeat: Infinity,
+                        repeatDelay: REPEAT_DELAY,
+                    }}
                     className={`inline-block ${className}`}
                 >
                     {char}

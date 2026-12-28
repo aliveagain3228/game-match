@@ -3,13 +3,12 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
+import { motion } from 'motion/react'
 import { SlidersHorizontalIcon } from '@phosphor-icons/react'
 import { checkGameCount } from '@/services/rawg.service'
 import { buildRoomUrl, createRoomCode } from '@/lib/room'
 import AnimatedTitle from '@/components/AnimatedTitle'
-import DecorCards from '@/components/DecorCards'
 import SettingModal from '@/components/SettingModal'
-import { motion } from 'motion/react'
 
 export default function Home() {
     const router = useRouter()
@@ -77,8 +76,6 @@ export default function Home() {
 
     return (
         <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 pt-24 pb-16 text-white">
-            <DecorCards />
-
             <AnimatedTitle first="Game" second="Match" />
 
             <div className="relative flex w-full max-w-sm flex-col gap-6 rounded-3xl border border-white/10 bg-sky-900/40 p-8 shadow-2xl backdrop-blur-xl">
